@@ -1,0 +1,139 @@
+/* Statistika Nusantara — one stylesheet for the whole site. System fonts
+   only, so the site loads nothing from the network. Deep teal + warm ochre
+   on paper white, with a dark ink for text. */
+
+:root {
+  --ink: #1d3a5f;
+  --body: #22303e;
+  --muted: #5a6b7d;
+  --line: #d9e2ec;
+  --paper: #ffffff;
+  --wash: #f2f6f4;
+  --teal: #0e7a5f;
+  --teal-dark: #0a5c48;
+  --ochre: #c98a1b;
+  --focus: #b3541e;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--body);
+  background: var(--wash);
+  line-height: 1.55;
+  font-size: 16px;
+}
+
+.wrap { max-width: 1020px; margin: 0 auto; padding: 0 18px; }
+
+a { color: var(--teal-dark); }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* Masthead */
+.masthead { background: var(--ink); color: #fff; }
+.masthead-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 18px; padding-bottom: 18px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; }
+.brand-mark {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 52px; height: 52px; border-radius: 8px;
+  background: var(--teal); color: #fff; font-weight: 800; font-size: 22px; letter-spacing: 1px;
+}
+.brand-text { display: flex; flex-direction: column; line-height: 1.25; }
+.brand-text strong { font-size: 21px; }
+.brand-text span span, .brand-text span:last-child { font-size: 13px; color: #c7d6e2; }
+.masthead-tag { margin: 0; font-size: 14px; color: #c7d6e2; font-style: italic; }
+
+.mainnav { background: var(--teal-dark); }
+.mainnav .wrap { display: flex; flex-wrap: wrap; gap: 2px; }
+.mainnav a {
+  color: #eaf4f0; text-decoration: none; padding: 10px 13px;
+  font-size: 15px; border-bottom: 3px solid transparent;
+}
+.mainnav a:hover { background: rgba(255, 255, 255, 0.12); }
+.mainnav a[aria-current="page"] { border-bottom-color: var(--ochre); background: rgba(255, 255, 255, 0.08); font-weight: 700; }
+
+/* Main content */
+main { padding-top: 8px; padding-bottom: 32px; }
+h1 { color: var(--ink); font-size: 30px; line-height: 1.2; margin: 22px 0 8px; }
+h2 { color: var(--ink); font-size: 20px; margin: 0 0 10px; }
+.lede { font-size: 18px; color: var(--body); max-width: 72ch; }
+.source { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 10px; }
+
+.toolbar { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin: 18px 0; }
+.picker { font-weight: 600; color: var(--ink); }
+.picker select, .picker input[type="search"] {
+  font: inherit; padding: 7px 10px; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--paper); color: var(--body); margin-left: 6px;
+}
+.hint { font-size: 14px; color: var(--muted); }
+
+.toggle { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.toggle button {
+  font: inherit; border: 0; background: var(--paper); color: var(--ink);
+  padding: 7px 14px; cursor: pointer;
+}
+.toggle button[aria-pressed="true"] { background: var(--teal); color: #fff; font-weight: 700; }
+
+/* Indicator cards */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 20px 0; }
+.card {
+  background: var(--paper); border: 1px solid var(--line); border-top: 4px solid var(--teal);
+  border-radius: 8px; padding: 14px 16px; text-decoration: none; color: var(--body);
+  display: flex; flex-direction: column; gap: 2px;
+}
+.card:hover { border-top-color: var(--ochre); }
+.card-label { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); }
+.card-value { font-size: 27px; font-weight: 800; color: var(--ink); line-height: 1.15; }
+.card-note { font-size: 13px; color: var(--muted); }
+
+/* Panels */
+.panel {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 8px;
+  padding: 18px 20px; margin: 18px 0;
+}
+.panel p:last-child { margin-bottom: 0; }
+
+/* Definition facts */
+.facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 28px; margin: 0 0 12px; }
+.facts div { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); padding: 7px 0; }
+.facts dt { font-weight: 600; color: var(--ink); }
+.facts dd { margin: 0; text-align: right; }
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+th { color: var(--ink); background: var(--wash); }
+tbody tr:nth-child(even) { background: #f8fafb; }
+th button {
+  font: inherit; font-weight: 700; color: var(--ink); background: none;
+  border: 0; padding: 0; cursor: pointer; text-align: left;
+}
+th button::after { content: " ↕"; color: var(--muted); font-weight: 400; }
+
+/* Footer */
+footer { background: var(--ink); color: #c7d6e2; padding: 22px 0 28px; font-size: 14px; }
+footer a { color: #fff; }
+footer p { margin: 6px 0; }
+
+/* Phone layout */
+@media (max-width: 700px) {
+  body { font-size: 15px; }
+  h1 { font-size: 24px; }
+  .lede { font-size: 16px; }
+  .masthead-tag { display: none; }
+  .mainnav .wrap { gap: 0; }
+  .mainnav a { padding: 9px 10px; font-size: 14px; }
+  .cards { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .card-value { font-size: 21px; }
+  .facts { grid-template-columns: 1fr; }
+  .panel { padding: 14px; overflow-x: auto; }
+  table { font-size: 14px; }
+  th, td { padding: 7px 6px; }
+}
+@media (max-width: 420px) {
+  .cards { grid-template-columns: 1fr; }
+  .brand-text strong { font-size: 18px; }
+}
